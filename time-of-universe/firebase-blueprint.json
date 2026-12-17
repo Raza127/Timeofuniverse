@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "BlogPost": {
+      "title": "Daily Cosmic Blog Post",
+      "description": "A daily astronomical dispatch, skywatching update, or timekeeping article authored by the site publisher.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Headline of the daily blog post.",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "slug": {
+          "type": "string",
+          "description": "URL-friendly slug identifier.",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Short summary deck displayed on blog cards.",
+          "minLength": 10,
+          "maxLength": 400
+        },
+        "content": {
+          "type": "string",
+          "description": "Full plain-text multi-paragraph body of the post.",
+          "minLength": 20,
+          "maxLength": 20000
+        },
+        "category": {
+          "type": "string",
+          "description": "Topic category for the post.",
+          "enum": [
+            "Astronomy",
+            "Timekeeping",
+            "Sky Events",
+            "Solar & Eclipse",
+            "Deep Space"
+          ]
+        },
+        "publishDate": {
+          "type": "string",
+          "description": "Calendar date of the daily dispatch in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "coverImage": {
+          "type": "string",
+          "description": "Optional cover image path or https URL.",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "description": "Publication visibility status.",
+          "enum": [
+            "published",
+            "draft"
+          ]
+        },
+        "readTimeMinutes": {
+          "type": "integer",
+          "description": "Estimated reading time in minutes (1 to 60)."
+        },
+        "authorId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the post author.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name of the author (no PII).",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the post was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the post was last updated."
+        }
+      },
+      "required": [
+        "title",
+        "slug",
+        "excerpt",
+        "content",
+        "category",
+        "publishDate",
+        "coverImage",
+        "status",
+        "readTimeMinutes",
+        "authorId",
+        "authorName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "Admin Record",
+      "description": "Server-managed admin allowlist document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "admin"
+          ]
+        }
+      },
+      "required": [
+        "role"
+      ]
+    }
+  },
+  "firestore": {
+    "/blogPosts/{postId}": {
+      "schema": {
+        "$ref": "#/entities/BlogPost"
+      },
+      "description": "Collection of daily cosmic blog dispatches and drafts."
+    },
+    "/admins/{userId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Server-managed admin capability documents."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Time of Universe",
+  "description": "World clock, live timezone converter, astronomical sky events, cosmic countdowns, and evergreen time calculators for India and the world.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

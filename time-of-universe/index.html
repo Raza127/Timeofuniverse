@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        var origFetch = window.fetch;
+        var ownDesc = Object.getOwnPropertyDescriptor(window, 'fetch');
+        var protoDesc = typeof Window !== 'undefined' && Window.prototype
+          ? Object.getOwnPropertyDescriptor(Window.prototype, 'fetch')
+          : null;
+        var targetDesc = ownDesc || protoDesc;
+        if (
+          targetDesc &&
+          (!ownDesc || ownDesc.configurable) &&
+          ((targetDesc.get && !targetDesc.set) || targetDesc.writable === false)
+        ) {
+          var currentFetch = origFetch;
+          Object.defineProperty(window, 'fetch', {
+            configurable: true,
+            enumerable: true,
+            get: function () { return currentFetch; },
+            set: function (v) { if (typeof v === 'function') currentFetch = v; }
+          });
+        }
+      } catch (e) {}
+    </script>
+    <title>Time of Universe – World Clock, EST/PST Converter & Sky Map</title>
+    <meta
+      name="description"
+      content="Track live US and global timezones (EST, CST, MST, PST), US DST and federal holiday countdowns, interactive solar eclipse maps, and cosmic calculators."
+    />
+    <meta
+      name="keywords"
+      content="world clock, timezone converter, EST to PST, US daylight saving time, US federal holidays countdown, solar eclipse path map, lunar phase, cosmic age calculator"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Time of Universe" />
+    <meta name="theme-color" content="#050914" />
+    <link rel="canonical" href="https://timeofuniverse.in/" />
+
+    <!-- OpenGraph Social Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Time of Universe" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://timeofuniverse.in/" />
+    <meta property="og:title" content="Time of Universe – World Clock, EST/PST Converter & Sky Map" />
+    <meta
+      property="og:description"
+      content="Track live US and global timezones (EST, CST, MST, PST), US DST and federal holiday countdowns, interactive solar eclipse maps, and cosmic calculators."
+    />
+    <meta property="og:image" content="/src/assets/images/cosmic_eclipse_hero_1797526432139.jpg" />
+    <meta property="og:image:alt" content="Total solar eclipse corona over an astronomical observatory at Time of Universe" />
+
+    <!-- Twitter / X Social Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Time of Universe – World Clock, EST/PST Converter & Sky Map" />
+    <meta
+      name="twitter:description"
+      content="Track live US and global timezones, US DST countdowns, solar eclipse maps, and cosmic calculators."
+    />
+    <meta name="twitter:image" content="/src/assets/images/cosmic_eclipse_hero_1797526432139.jpg" />
+
+    <!-- Schema.org Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "Time of Universe",
+            "url": "https://timeofuniverse.in/",
+            "description": "Precision world clock, US timezone converter, Daylight Saving countdowns, solar eclipse path maps, and cosmic calculators.",
+            "inLanguage": "en-US"
+          },
+          {
+            "@type": "WebApplication",
+            "name": "Time of Universe",
+            "url": "https://timeofuniverse.in/",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "browserRequirements": "Requires JavaScript",
+            "description": "Interactive astronomical observatory featuring live clocks across 62 global cities, US EST/CST/MST/PST timezone conversion, Daylight Saving Time and federal holiday trackers, and solar eclipse visibility maps.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "When does US Daylight Saving Time start and end each year?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Under federal law, US Daylight Saving Time begins on the second Sunday in March at 2:00 AM local standard time and ends on the first Sunday in November at 2:00 AM local daylight time, except in Hawaii and most of Arizona."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How are global timezone conversions calculated in Time of Universe?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "All timezone conversions use the official IANA Time Zone Database (tzdb) built into modern browser Intl APIs, automatically accounting for regional Daylight Saving Time rules."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need eclipse glasses for partial solar eclipses?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Always wear ISO 12312-2 certified solar filters when viewing any partial or annular phase of a solar eclipse. Unfiltered viewing is only safe briefly during the path of totality."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#050914] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
